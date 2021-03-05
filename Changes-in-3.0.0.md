@@ -8,16 +8,19 @@ From version 3.0.0+1 `PermissionStatus.undetermined` has been removed. This choi
 
 The new implementation returns `PermissionStatus.denied` instead of `PermissionStatus.undetermined` when the app has not asked for the permission yet, or when the permission has expired (by the use of Ask every time).
 
+In the old implementation `flutter-permission-handler` saved the status in Android's Shared Preferences to determine if the permission was permanently denied. The implementation now does not save this info, so this needs to be checked twice, to determine permanently denied permissions. Like so: 
+
 ```dart
-permission = await Permission.();
-if (permission == LocationPermission.denied) {
-  permission = await Geolocator.requestPermission();
-  if (permission == LocationPermission.deniedForever) {
+Permission permission = Permission.photos;
+PermissionStatus permissionStatus = await permission.status;
+if (permissionStatus == PermissionStatus.denied) {
+  permissionStatus = await permission.request();
+  if (permissionStatus == PermissionStatus.permanentlyDenied) {
     // Permissions are denied forever, handle appropriately. 
     return;
   } 
 
-  if (permission == LocationPermission.denied) {
+  if (permissionStatus == PermissionStatus.denied) {
     // Permissions are denied, next time you could try
     // requesting permissions again (this is also where
     // Android's shouldShowRequestPermissionRationale 
