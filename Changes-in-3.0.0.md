@@ -16,13 +16,13 @@ PermissionStatus permissionStatus = await permission.status;
 if (permissionStatus == PermissionStatus.denied) {
   permissionStatus = await permission.request();
   if (permissionStatus == PermissionStatus.permanentlyDenied) {
-    // Permissions are denied forever, handle appropriately. 
+    // Permission is denied forever, handle appropriately. 
     return;
   } 
 
   if (permissionStatus == PermissionStatus.denied) {
-    // Permissions are denied, next time you could try
-    // requesting permissions again (this is also where
+    // Permission is denied, next time you could try
+    // requesting the permission again (this is also where
     // Android's shouldShowRequestPermissionRationale 
     // returned true. According to Android guidelines
     // your App should show an explanatory UI now.
