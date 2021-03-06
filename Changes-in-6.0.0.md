@@ -1,14 +1,14 @@
 ## Stable release for null safety
 
-As of version 3.0.0 `flutter-permission-handler` has been updated for Flutter 2 and null safety. 
+As of version 6.0.0 the `permission_handler` has been updated for Flutter 2 and null safety. 
 
 ## Breaking changes
 
-From version 3.0.0+1 `PermissionStatus.undetermined` has been removed. This choice has been made because of the way the Android API has been changed in API 30+. The introduction of the "Ask every time" resulted in a bug in the old implementation. For more a more in depth explanation, check the [geolocator wiki.](https://github.com/Baseflow/flutter-geolocator/wiki/Breaking-changes-in-7.0.0)
+From version 6.0.0 the `PermissionStatus.undetermined` status has been removed. This choice has been made because of the way the Android API has been changed in API 30+. The introduction of the "Ask every time" resulted in a bug in the old implementation. For more a more in depth explanation, check the [geolocator wiki.](https://github.com/Baseflow/flutter-geolocator/wiki/Breaking-changes-in-7.0.0)
 
 The new implementation returns `PermissionStatus.denied` instead of `PermissionStatus.undetermined` when the app has not asked for the permission yet, or when the permission has expired (by the use of Ask every time).
 
-In the old implementation `flutter-permission-handler` saved the status in Android's Shared Preferences to determine if the permission was permanently denied. The implementation now does not save this info, so this needs to be checked twice, to determine permanently denied permissions. Like so: 
+In the old implementation `permission_handler` saved the status in Android's Shared Preferences to determine if the permission was permanently denied. The implementation now does not save this info, so this needs to be checked twice, to determine permanently denied permissions. Like so: 
 
 ```dart
 Permission permission = Permission.photos;
